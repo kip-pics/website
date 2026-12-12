@@ -1,0 +1,80 @@
+/* Kip website. Warm paper in light mode, warm monochrome in dark mode (Kip's DESIGN.md §2 and §18).
+   Fonts: Manrope and Instrument Serif, SIL Open Font License 1.1 (see /LICENSES). No scripts, no outside requests. */
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #F6EFE5;        /* cream */
+  --text: #2A2420;      /* charcoal, 13.4:1 */
+  --soft: #4E443D;      /* charcoalMid, 7.7:1 */
+  --rule: #D9CEC0;
+  --cell: #FDFCF7;      /* paper */
+  --accent: #EE8778;    /* coral: decoration only, never text */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110F;
+    --text: #F4EFE7;
+    --soft: #A69D92;    /* about 7:1 */
+    --rule: #332D28;
+    --cell: #1E1A17;
+    --accent: #A69D92;  /* warm monochrome: no coral in dark mode */
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 "Manrope", -apple-system, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) max(1.25rem, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1.25rem, env(safe-area-inset-left));
+}
+header.site, main, footer.site { max-width: 40rem; margin: 0 auto; }
+header.site { padding: 1.5rem 0 0.5rem; }
+header.site .home { display: inline-block; padding: 0.5rem 0; }
+header.site img { display: block; width: 72px; height: auto; }
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font: 400 2.75rem/1.05 "Instrument Serif", Georgia, serif; margin: 1.5rem 0 0.75rem; letter-spacing: -0.01em; }
+h2 { font-weight: 700; font-size: 1.25rem; margin: 2.5rem 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+p, li { overflow-wrap: break-word; }
+ul { padding-left: 1.25rem; }
+li { margin: 0.5rem 0; }
+li::marker { color: var(--soft); }
+strong { font-weight: 700; }
+
+a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+
+.policy > p:first-of-type { color: var(--soft); font-size: 0.9375rem; }
+
+.table { margin: 1.25rem 0; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.75rem; border: 1px solid var(--rule); }
+th { font-weight: 700; }
+td { background: var(--cell); }
+
+/* On a phone, each row of the protections table becomes a small card. */
+@media (max-width: 40rem) {
+  h1 { font-size: 2.375rem; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tr { margin-bottom: 1rem; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+  td { border: 0; border-top: 1px solid var(--rule); }
+  td:first-child { border-top: 0; font-weight: 700; background: transparent; }
+  td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: 0.8125rem; font-weight: 700; color: var(--soft); margin-bottom: 0.25rem; }
+}
+
+.intro { padding: 3rem 0 2rem; }
+.intro p { color: var(--soft); }
+
+footer.site .about { font-size: 0.8125rem; line-height: 1.5; }
+footer.site { margin-top: 3rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--soft); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 0.75rem; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
